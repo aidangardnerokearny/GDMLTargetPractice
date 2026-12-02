@@ -1,0 +1,14 @@
+# written by run_material_scan.py -- flat-in-theta geantino scan
+generator: geant4
+geometry:
+  gdml: /home/aidangardnerokearny/mucoll/GDMLTargetPractice/geantino_scan/MAIA_v0.gdml
+beam:
+  particle: geantino
+  energy: { mode: mono, value: "1 GeV" }   # irrelevant for geantinos
+  position: "0 0 0 mm"
+  direction:
+    theta: { dist: uniform, min: "0 deg", max: "180 deg" }
+    phi:   { dist: uniform, min: "0 deg", max: "180 deg" }
+run:
+  events: 5000
+  seed: 12345

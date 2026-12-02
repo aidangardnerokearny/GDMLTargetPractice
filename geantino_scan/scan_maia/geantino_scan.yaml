@@ -1,0 +1,14 @@
+# written by run_material_scan.py -- geantino direction grid (one ray per bin centre)
+generator: geant4
+geometry:
+  gdml: /home/aidangardnerokearny/mucoll/GDMLTargetPractice/gdml/MAIA_v0.gdml
+beam:
+  particle: geantino
+  energy: { mode: mono, value: "1 GeV" }   # irrelevant for geantinos
+  position: "0 0 0 mm"
+  direction:
+    theta: { dist: grid, n: 180, min: "0 deg", max: "180 deg" }
+    phi:   "90.0 deg"
+run:
+  events: 180         # one event per grid ray
+  seed: 12345
